@@ -1,0 +1,1372 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  background-color: #f8dfbd;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+
+.navbar {
+  width: 100%;
+  height: 70px;
+  padding: 0 80px;
+  background-color: #f8dfbd;
+  border-bottom: 2px solid #f47b20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.logo-btn,
+.nav-links button {
+  all: unset;
+  border: none;
+  background: transparent;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  color: black;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.logo-btn {
+  font-size: 34px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.nav-links button {
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.logo-btn:hover,
+.nav-links button:hover {
+  opacity: 0.7;
+}
+
+/* Home */
+
+.home-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
+
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* Other Pages */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 120px;
+  background-color: #fffefb;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.page h1 {
+  font-size: 55px;
+  color: black;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 40px;
+  }
+
+  .logo-btn {
+    font-size: 28px;
+  }
+
+  .nav-links {
+    gap: 24px;
+  }
+
+  .nav-links button {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    min-height: 75px;
+    padding: 14px 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .logo-btn {
+    font-size: 26px;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 5px;
+  }
+
+  .nav-links button {
+    font-size: 15px;
+  }
+
+  .home-page {
+    margin-top: 125px;
+    min-height: calc(100vh - 125px);
+    background-position: center top;
+  }
+
+  .page {
+    padding-top: 150px;
+  }
+}
+
+/* ================= TO DO LIST PAGE ================= */
+
+.todo-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
+
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 60px;
+}
+
+/* التاريخ فوق النجمة */
+.today-date {
+  position: absolute;
+
+  left: 41%;
+  top:  85%;;
+
+  transform: translate(-50%, -50%);
+
+  width: 150px;
+  height: 90px;
+
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+.today-date strong {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* الأيقونات */
+.todo-icons {
+  position: absolute;
+  top: 22px;
+  right: 55px;
+
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  z-index: 20;
+}
+
+.todo-icons button {
+  all: unset;
+  cursor: pointer;
+}
+
+.todo-icons img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.todo-icons button:hover {
+  transform: scale(1.08);
+}
+
+/* قائمة الحذف */
+.delete-menu {
+  position: absolute;
+  top: 80px;
+  right: 45px;
+  width: 220px;
+
+  background-color: white;
+  border: 2px solid #ffc928;
+  border-radius: 16px;
+  padding: 14px;
+
+  z-index: 30;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.delete-menu p {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.delete-menu button {
+  width: 100%;
+  padding: 9px 10px;
+  margin-bottom: 7px;
+
+  border: none;
+  border-radius: 10px;
+
+  background-color: #f8dfbd;
+  color: black;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.delete-menu button:hover {
+  background-color: #ffc928;
+}
+
+/* مكان الكروت */
+.todo-cards {
+  position: absolute;
+  top: 75px;
+  right: 45px;
+
+  width: 575px;
+
+  display: grid;
+  grid-template-columns: repeat(2, 255px);
+  gap: 38px 48px;
+
+  z-index: 10;
+}
+
+/* شكل الكرت */
+.todo-card {
+  width: 255px;
+  height: 248px;
+  position: relative;
+  padding: 95px 28px 25px;
+
+  color: white;
+  overflow: hidden;
+
+  clip-path: polygon(
+    2% 3%,
+    98% 2%,
+    99% 98%,
+    3% 96%
+  );
+
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.04);
+}
+
+.todo-card:nth-child(1) {
+  transform: rotate(-1deg);
+}
+
+.todo-card:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.todo-card:nth-child(3) {
+  transform: rotate(1deg);
+}
+
+.todo-card:nth-child(4) {
+  transform: rotate(-1deg);
+}
+
+.todo-card:nth-child(5) {
+  transform: rotate(1deg);
+}
+
+.todo-card:nth-child(6) {
+  transform: rotate(-1deg);
+}
+
+/* نجمة الرقم */
+.number-star {
+  width: 72px;
+  height: 72px;
+
+  position: absolute;
+  top: 18px;
+  left: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  border: 2px solid white;
+
+  clip-path: polygon(
+    50% 0%,
+    61% 30%,
+    95% 20%,
+    75% 48%,
+    100% 70%,
+    65% 70%,
+    50% 100%,
+    35% 70%,
+    0% 70%,
+    25% 48%,
+    5% 20%,
+    39% 30%
+  );
+}
+
+/* مكان كتابة المهمة */
+.todo-card textarea {
+  width: 100%;
+  height: 120px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+
+  color: white;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.todo-card textarea::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ألوان الكروت */
+.todo-red {
+  background-color: #ff4b5c;
+}
+
+.todo-blue {
+  background-color: #4a90f5;
+}
+
+.todo-purple {
+  background-color: #a6b5f4;
+}
+
+.todo-orange {
+  background-color: #ff9500;
+}
+
+.todo-green {
+  background-color: #74c69d;
+}
+
+.todo-pink {
+  background-color: #ff8fab;
+}
+
+.todo-yellow {
+  background-color: #f4c542;
+}
+
+.todo-teal {
+  background-color: #4ecdc4;
+}
+
+/* iPad */
+@media (max-width: 1024px) {
+  .todo-page {
+    min-height: 1100px;
+    background-size: cover;
+  }
+
+  .todo-cards {
+    position: relative;
+    top: 460px;
+    right: auto;
+    margin: 0 auto;
+  }
+
+  .todo-icons {
+    top: 30px;
+    right: 35px;
+  }
+
+  .today-date {
+    left: 38%;
+    top: 380px;
+  }
+}
+
+/* Phone */
+@media (max-width: 650px) {
+  .todo-page {
+    margin-top: 125px;
+    min-height: 1400px;
+    background-size: cover;
+    background-position: left top;
+  }
+
+  .todo-cards {
+    top: 520px;
+    width: 90%;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .todo-card {
+    width: 100%;
+  }
+
+  .todo-icons {
+    top: 20px;
+    right: 20px;
+  }
+
+  .todo-icons img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .today-date {
+    left: 48%;
+    top: 410px;
+    font-size: 12px;
+  }
+}
+/* ================= NOTES PAGE ================= */
+
+.notes-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
+  background-color: #fffefb;
+  overflow-x: hidden;
+}
+
+.notes-canvas {
+  width: 100%;
+  position: relative;
+}
+
+.notes-bg-img {
+  width: 100%;
+  display: block;
+}
+
+/* Name input داخل مربع الاسم */
+.note-name-input {
+  position: absolute;
+  left: 28.8%;
+  top: 37.7%;
+
+  width: 15.5%;
+  height: 4.2%;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #6e2318;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-size: 17px;
+  font-weight: 700;
+
+  z-index: 10;
+}
+
+/* Date input داخل مربع التاريخ */
+.note-date-input {
+  position: absolute;
+  left: 67.2%;
+  top: 37.7%;
+
+  width: 15.5%;
+  height: 4.2%;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #6e2318;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-size: 17px;
+  font-weight: 700;
+
+  z-index: 10;
+}
+
+/* كتابة الملاحظات فوق الأسطر */
+.note-text-input {
+  position: absolute;
+  left: 23%;
+  top: 50.5%;
+
+  width: 52.5%;
+  height: 27%;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+
+  color: #6e2318;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 51px;
+
+  z-index: 10;
+}
+
+/* النوتات المحفوظة داخل السحابة */
+.saved-notes-cloud {
+  position: absolute;
+  left: 3%;
+  top: 12%;
+
+  width: 17%;
+  height: 40%;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+
+  overflow-y: auto;
+  padding: 10px;
+
+  z-index: 15;
+}
+
+.saved-mini-note {
+  width: 82px;
+  min-height: 58px;
+
+  background-color: #fff2e5;
+  border: 1px solid #e6c9af;
+  border-radius: 10px;
+
+  padding: 7px;
+  color: #6e2318;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.saved-mini-note strong,
+.saved-mini-note span {
+  display: block;
+}
+
+/* أيقونات الحفظ والسلة */
+.notes-actions {
+  position: absolute;
+  left: 2.4%;
+  bottom: 3%;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  z-index: 20;
+}
+
+.notes-actions button {
+  all: unset;
+  cursor: pointer;
+}
+
+.notes-actions img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+.notes-actions button:hover {
+  transform: scale(1.08);
+}
+
+/* قائمة الحذف */
+.notes-delete-menu {
+  position: absolute;
+  left: 2.4%;
+  bottom: 10%;
+
+  width: 280px;
+  max-height: 300px;
+  overflow-y: auto;
+
+  background-color: white;
+  border: 2px solid #ff8200;
+  border-radius: 16px;
+
+  padding: 14px;
+  z-index: 30;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.notes-delete-menu p {
+  color: #6e2318;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.notes-delete-menu span {
+  color: #6e2318;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notes-delete-menu button {
+  width: 100%;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+
+  border: none;
+  border-radius: 10px;
+
+  background-color: #fff2e5;
+  color: #6e2318;
+
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notes-delete-menu button:hover {
+  background-color: #ff8200;
+  color: white;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+  .note-name-input {
+    left: 28.8%;
+    top: 37.7%;
+    width: 16%;
+    font-size: 14px;
+  }
+
+  .note-date-input {
+    left: 67.2%;
+    top: 37.7%;
+    width: 16%;
+    font-size: 14px;
+  }
+
+  .note-text-input {
+    left: 23%;
+    top: 50.5%;
+    width: 52.5%;
+    height: 27%;
+    font-size: 17px;
+    line-height: 42px;
+  }
+
+  .notes-actions img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .saved-mini-note {
+    width: 72px;
+    min-height: 52px;
+    font-size: 9px;
+  }
+}
+
+/* ================= PHONE ================= */
+
+@media (max-width: 768px) {
+  .notes-page {
+    margin-top: 125px;
+  }
+
+  .notes-canvas {
+    width: 160%;
+    transform: translateX(-20%);
+  }
+
+  .note-name-input {
+    left: 28.8%;
+    top: 49%;
+    width: 16%;
+    height: 4.2%;
+    font-size: 12px;
+  }
+
+  .note-date-input {
+    left: 67.2%;
+    top: 60%;
+    width: 17%;
+    height: 4.2%;
+    font-size: 12px;
+  }
+
+  .note-text-input {
+    left: 23%;
+    top: 50.5%;
+    width: 52.5%;
+    height: 27%;
+    font-size: 14px;
+    line-height: 35px;
+  }
+
+  .notes-actions {
+    left: 2.5%;
+    bottom: 3%;
+    gap: 14px;
+  }
+
+  .notes-actions img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .saved-notes-cloud {
+    left: 3%;
+    top: 12%;
+    width: 17%;
+    height: 40%;
+  }
+
+  .saved-mini-note {
+    width: 60px;
+    min-height: 48px;
+    font-size: 8px;
+  }
+
+  .notes-delete-menu {
+    left: 3%;
+    bottom: 11%;
+    width: 230px;
+  }
+}
+/* ================= TIME PAGE ================= */
+
+.time-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
+  background-color: #fffefb;
+  overflow-x: hidden;
+}
+
+.time-canvas {
+  width: 100%;
+  position: relative;
+}
+
+.time-bg-img {
+  width: 100%;
+  display: block;
+}
+
+/* Columns */
+.schedule-column {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.time-column {
+  left: 14.2%;
+  top: 59%;
+}
+
+.activity-column {
+  left: 42.4%;
+  top: 59%;
+}
+
+.status-column {
+  left: 70.7%;
+  top: 59%;
+}
+
+/* Each row */
+.schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: black;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.schedule-row input {
+  width: 100%;
+  height: 28px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #6e2318;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.schedule-row input::placeholder {
+  color: rgba(110, 35, 24, 0.45);
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+  .schedule-column {
+    gap: 18px;
+  }
+
+  .schedule-row input {
+    font-size: 15px;
+    height: 24px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .time-column {
+    left: 14%;
+    top: 52.5%;
+  }
+
+  .activity-column {
+    left: 42.3%;
+    top: 52.5%;
+  }
+
+  .status-column {
+    left: 70.5%;
+    top: 52.5%;
+  }
+}
+
+/* ================= PHONE ================= */
+
+@media (max-width: 768px) {
+  .time-page {
+    margin-top: 125px;
+  }
+
+  .time-canvas {
+    width: 160%;
+    transform: translateX(-21%);
+  }
+
+  .schedule-column {
+    gap: 15px;
+  }
+
+  .schedule-row input {
+    font-size: 13px;
+    height: 22px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+  }
+}
+/* ================= QUOTES PAGE ================= */
+
+.quotes-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
+  background-color: #fffefb;
+  overflow-x: hidden;
+}
+
+.quotes-canvas {
+  width: 100%;
+  position: relative;
+}
+
+.quotes-bg-img {
+  width: 100%;
+  display: block;
+}
+
+/* العنوان المتحرك */
+.moving-quote-title {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  font-size: 62px;
+  font-weight: 700;
+  color: black;
+
+  animation: moveTitle 3s ease-in-out infinite alternate;
+  z-index: 10;
+}
+
+@keyframes moveTitle {
+  from {
+    transform: translateX(-58%);
+  }
+
+  to {
+    transform: translateX(-42%);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .moving-quote-title {
+    font-size: 48px;
+    top: 14%;
+  }
+}
+
+/* Phone */
+@media (max-width: 768px) {
+  .quotes-page {
+    margin-top: 125px;
+  }
+
+  .quotes-canvas {
+    width: 160%;
+    transform: translateX(-20%);
+  }
+
+  .moving-quote-title {
+    font-size: 36px;
+    top: 14%;
+  }
+}
+/* ================= WATER INTAKE PAGE ================= */
+
+.water-page {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
+  background-color: #fffefb;
+  overflow-x: hidden;
+}
+
+.water-canvas {
+  width: 100%;
+  position: relative;
+}
+
+.water-bg-img {
+  width: 100%;
+  display: block;
+}
+
+/* أزرار الزائد والحذف */
+.water-actions {
+  position: absolute;
+  top: 10.5%;
+  right: 6.8%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  z-index: 30;
+}
+
+/* زر الزائد */
+.water-plus-btn {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.water-plus-btn::before,
+.water-plus-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: linear-gradient(135deg, #ff8a00, #ff6b00);
+  border-radius: 18px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 8px rgba(255, 130, 0, 0.28);
+}
+
+.water-plus-btn::before {
+  width: 46px;
+  height: 14px;
+}
+
+.water-plus-btn::after {
+  width: 14px;
+  height: 46px;
+}
+
+/* زر الحذف */
+.water-delete-btn {
+  position: relative;
+  width: 52px;
+  height: 58px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* جسم السلة */
+.water-delete-btn::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 31px;
+  width: 30px;
+  height: 31px;
+  background: linear-gradient(135deg, #ff8a00, #ff6b00);
+  border-radius: 5px 5px 9px 9px;
+  box-shadow: 0 3px 8px rgba(255, 130, 0, 0.28);
+}
+
+/* غطاء السلة */
+.water-delete-btn::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 29px;
+  width: 36px;
+  height: 10px;
+  background: linear-gradient(135deg, #ff8a00, #ff6b00);
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(255, 130, 0, 0.28);
+}
+
+.water-plus-btn:hover,
+.water-delete-btn:hover {
+  transform: scale(1.08);
+}
+
+/* منطقة الضغط على الصنبور */
+.faucet-click-area {
+  position: absolute;
+  left: 26%;
+  top: 33%;
+  width: 13%;
+  height: 18%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 20;
+}
+
+/* مكان الأكواب */
+.cups-area {
+  position: absolute;
+  left: 50%;
+  top: 27%;
+  width: 34%;
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 55px 70px;
+  z-index: 15;
+}
+
+/* شكل الكوب */
+.cup {
+  width: 66px;
+  height: 100px;
+  position: relative;
+  border: 3px solid rgba(190, 220, 225, 0.7);
+  border-top: 2px solid rgba(220, 240, 245, 0.7);
+  border-radius: 8px 8px 16px 16px;
+  background-color: rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* الماء داخل الكوب */
+.cup-water {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background-color: #45e6ee;
+  transition: height 0.5s ease;
+}
+
+.cup-water.filled {
+  height: 70%;
+}
+
+/* لمعة الكوب */
+.cup::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 10px;
+  height: 70px;
+  background-color: rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  z-index: 2;
+}
+
+/* قطرة الماء */
+.falling-drop {
+  position: absolute;
+  left: 35.8%;
+  top: 34.5%;
+  width: 24px;
+  height: 32px;
+  background-color: #8fd7ff;
+  border: 3px solid #1a1a1a;
+  border-radius: 55% 55% 60% 60%;
+  transform: rotate(35deg);
+  z-index: 25;
+  animation: waterDropFall 1.1s ease-in forwards;
+}
+
+.falling-drop::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 5px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+}
+
+@keyframes waterDropFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(35deg) scale(0.7);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  60% {
+    transform: translateY(130px) rotate(35deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(230px) rotate(35deg) scale(0.6);
+  }
+}
+
+/* العداد */
+.water-counter {
+  position: absolute;
+  left: 51%;
+  top: 74%;
+  color: #0099cc;
+  font-size: 28px;
+  font-weight: 900;
+  z-index: 20;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+  .water-actions {
+    top: 10.5%;
+    right: 6.8%;
+    gap: 18px;
+  }
+
+  .water-plus-btn,
+  .water-delete-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .water-plus-btn::before {
+    width: 40px;
+    height: 12px;
+  }
+
+  .water-plus-btn::after {
+    width: 12px;
+    height: 40px;
+  }
+
+  .water-delete-btn::before {
+    left: 10px;
+    top: 17px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .water-delete-btn::after {
+    left: 7px;
+    top: 10px;
+    width: 34px;
+    height: 9px;
+  }
+
+  .cups-area {
+    left: 50%;
+    top: 27%;
+    grid-template-columns: repeat(3, 65px);
+    gap: 45px 55px;
+  }
+
+  .cup {
+    width: 58px;
+    height: 88px;
+  }
+
+  .water-counter {
+    font-size: 22px;
+  }
+}
+
+/* ================= PHONE ================= */
+
+@media (max-width: 768px) {
+  .water-page {
+    margin-top: 125px;
+  }
+
+  .water-canvas {
+    width: 160%;
+    transform: translateX(-24%);
+  }
+
+  .water-actions {
+    top: 10.5%;
+    right: 6.8%;
+    gap: 14px;
+  }
+
+  .water-plus-btn,
+  .water-delete-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .water-plus-btn::before {
+    width: 34px;
+    height: 10px;
+  }
+
+  .water-plus-btn::after {
+    width: 10px;
+    height: 34px;
+  }
+
+  .water-delete-btn::before {
+    left: 9px;
+    top: 16px;
+    width: 25px;
+    height: 24px;
+  }
+
+  .water-delete-btn::after {
+    left: 6px;
+    top: 9px;
+    width: 31px;
+    height: 8px;
+  }
+
+  .cups-area {
+    left: 50%;
+    top: 28%;
+    grid-template-columns: repeat(2, 58px);
+    gap: 35px 40px;
+  }
+
+  .cup {
+    width: 52px;
+    height: 78px;
+  }
+
+  .faucet-click-area {
+    left: 25%;
+    top: 33%;
+    width: 15%;
+    height: 18%;
+  }
+
+  .water-counter {
+    left: 51%;
+    top: 77%;
+    font-size: 18px;
+  }
+
+  .falling-drop {
+    left: 36%;
+    top: 35%;
+    width: 20px;
+    height: 28px;
+  }
+}
